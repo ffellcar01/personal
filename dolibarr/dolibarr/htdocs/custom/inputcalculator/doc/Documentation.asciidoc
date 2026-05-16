@@ -1,0 +1,95 @@
+= INPUTCALCULATOR =
+:subtitle: INPUTCALCULATOR DOCUMENTATION
+:source-highlighter: rouge
+:companyname: BizzKeys TEST
+:corpname: BizzKeys TEST
+:orgname: BizzKeys TEST
+:creator: SuperAdmin
+:title: Documentation of module InputCalculator
+:subject: This document is the document of module InputCalculator.
+:keywords: InputCalculator
+// Date du document :
+:docdate: 2025-03-01
+:toc: manual
+:toc-placement: preamble
+
+
+== TOPIC OF DOCUMENT
+
+This is the documentation of module InputCalculator
+
+
+*Log of versions of document*
+
+[options="header",format="csv"]
+|=== 
+Author, Date, Version
+--- SuperAdmin  a.weer.wolf@gmail.com ---, 2025-03-01, Version 1.0
+|===
+
+
+[NOTE]
+==============
+This document was generated using Dolibarr ERP CRM process
+==============
+
+
+:toc: manual
+:toc-placement: preamble
+
+
+
+== INTRODUCTION
+
+//include::README.md[]
+__README__
+
+== DATA SPECIFICATIONS
+=== Table of fields with properties for object *InputCalculatorSetup* : 
+[options='header',grid=rows,frame=topbot,width=100%,caption=Organisation]
+|===
+|code|type|label|enabled|position|notnull|visible|noteditable|index|default|foreignkey|arrayofkeyval|alwayseditable|validate|searchall|comment|isameasure|css|cssview|csslist|help|showoncombobox|picto
+|*"rowid"*||||1|1|||||||||||||||||
+|*"ref"*||||2|1|||||||||||||||||
+|*"description"*||||60|0|||||||||||||||||
+|*"date_creation"*||||500|1|||||||||||||||||
+|*"tms"*||||501|0|||||||||||||||||
+|*"fk_user_creat"*||||510|1|||||||||||||||||
+|*"fk_user_modif"*||||511|-1|||||||||||||||||
+|*"last_main_doc"*||||600|0|||||||||||||||||
+|*"import_key"*||||1000|-1|||||||||||||||||
+|*"url"*||||3|0|||||||||||||||||
+|*"fieldname"*||||4|0|||||||||||||||||
+|*"showbutton"*||||5|0|||||||||||||||||
+|*"popupon"*||||6|0|||||||||||||||||
+|===
+__ end table for object InputCalculatorSetup
+
+
+__DATA_SPECIFICATION__
+
+
+== MATRIX OF PERMISSIONS
+
+[options='header',grid=rows,width=60%,caption=Organisation]
+|===
+|Objects|Permission
+|*inputcalculatorsetup*|Read InputCalculatorSetup object of InputCalculator , Create/Update InputCalculatorSetup object of InputCalculator , Delete InputCalculatorSetup object of InputCalculator , 
+|**| , 
+
+|===
+
+
+
+== OTHER
+
+__API_DOC__
+
+
+== CHANGELOG
+
+
+# CHANGELOG INPUTCALCULATOR FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
+ 1.0
+Initial version
+

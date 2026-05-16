@@ -1,0 +1,10 @@
+# Translation for module virtualstockcache — es_ES
+ModuleVirtualstockcacheName=Caché de stock virtual
+ModuleVirtualstockcacheDesc=Guarda en MySQL el resultado del cálculo de stock virtual (consultas pesadas) para acelerar fichas de stock y listados de reposición.
+ModuleVirtualstockcacheWarn=Si usáis el hook loadvirtualstock, desactivad el módulo o aceptad que no se ejecuta cuando hay acierto de caché. No se usa con stock virtual por almacén (STOCK_ALLOW_VIRTUAL_STOCK_PER_WAREHOUSE).
+
+VirtualStockCacheSetup=Configuración
+VirtualStockCachePurge=Vaciar caché de esta entidad
+VirtualStockCachePurgeDone=Caché vaciada
+
+VIRTUALSTOCKCACHE_TTL_SECONDS=TTL (segundos, mín. 30)

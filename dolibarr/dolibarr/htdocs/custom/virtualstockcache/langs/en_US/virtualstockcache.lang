@@ -1,0 +1,10 @@
+# Translation for module virtualstockcache — en_US
+ModuleVirtualstockcacheName=Virtual stock cache
+ModuleVirtualstockcacheDesc=Stores the result of heavy virtual stock queries in MySQL to speed up product stock screens and replenishment lists.
+ModuleVirtualstockcacheWarn=If you use the loadvirtualstock hook, disable this module or accept that hook is skipped on cache hits. Not used with per-warehouse virtual stock (STOCK_ALLOW_VIRTUAL_STOCK_PER_WAREHOUSE).
+
+VirtualStockCacheSetup=Setup
+VirtualStockCachePurge=Purge cache for this entity
+VirtualStockCachePurgeDone=Cache purged
+
+VIRTUALSTOCKCACHE_TTL_SECONDS=TTL (seconds, min 30)

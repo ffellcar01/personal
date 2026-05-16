@@ -1,0 +1,51 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleMyModuleName'
+ModuleMyModuleName = Input Calculator
+# Module description 'ModuleMyModuleDesc'
+ModuleMyModuleDesc = Vous pouvez attacher une calculatrice aux champs numériques pour faciliter la saisie 
+
+#
+# Admin page
+#
+MyModuleSetup = Paramètres du module Input Calculator
+Settings = Paramètres
+MyModuleSetupPage = Input Calculator page de paramètres
+NewSection=New section
+MYMODULE_MYPARAM1 = Champ Input Calculator
+MYMODULE_MYPARAM1Tooltip = Aller à cette page pour lister les champs auquels vous désirez attacher une calculatrice.
+#MYMODULE_MYPARAM2=My param 2
+#MYMODULE_MYPARAM2Tooltip=My param 2 tooltip
+
+
+#
+# About page
+#
+About = A propos
+MyModuleAbout = A propos de "Input Calculator"
+MyModuleAboutPage = A propos de "Input Calculator"
+
+#
+# Sample page
+#
+MyModuleArea = Home MyModule
+MyPageName = My page name
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description
+
+#
+# SetUp Page
+#
+InputCalculatorSetup = Page des paramètres du Module Input Calculator
+Input Calculator Setup = Paramètres pour Input Calculator
+SetupText1 = Pour paramétrer les champs qui auront une calculatrice cliquer ici : 
+SetupText2 = Liste des champs avec calculatrice
+fieldname = Nom du champ

@@ -1,0 +1,132 @@
+<?php
+require '../../main.inc.php';
+$langs->load("vendedores@vendedores");
+
+$mainmenu = 'vendedores';
+$leftmenu = 'comision_calc';
+
+llxHeader('', $langs->trans("CalcularComisiones"), '', '', '', '', array(), array(), 0, 0, $mainmenu, $leftmenu);
+
+// Título
+print load_fiche_titre($langs->trans("CalcularComisiones"), '', 'fa-percent');
+
+// Formulario
+print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';
+
+if (!empty($_POST['from']) && !empty($_POST['to'])) {
+    $from = $db->escape($_POST['from']);
+    $to = $db->escape($_POST['to']);
+    $percentage = (float) $_POST['percentage'];
+
+    // Consulta pagos recibidos
+    $sql = "SELECT p.amount, f.rowid as facture_id, s.nom as cliente
+            FROM ".MAIN_DB_PREFIX."paiement as p
+            JOIN ".MAIN_DB_PREFIX."paiement_facture as pf ON p.rowid = pf.fk_paiement
+            JOIN ".MAIN_DB_PREFIX."facture as f ON pf.fk_facture = f.rowid
+            JOIN ".MAIN_DB_PREFIX."societe as s ON f.fk_soc = s.rowid
+            WHERE p.datep BETWEEN '".$from."' AND '".$to."'";
+
+    $resql = $db->query($sql);
+    $total = 0;
+
+    if ($resql) {
+        print '<br><table class="liste"><tr><th>Factura</th><th>Cliente</th><th>Pago</th><th>Comisión</th></tr>';
+        while ($obj = $db->fetch_object($resql)) {
+            $comision = $obj->amount * ($percentage / 100);
+            $total += $comision;
+            print '<tr><td>'.$obj->facture_id.'</td><td>'.$obj->cliente.'</td><td>'.price($obj->amount).'</td><td>'.price($comision).'</td></tr>';
+        }
+        print '</table>';
+        print '<h3>Total Comisión: '.price($total).'</h3>';
+
+        // Guardar en objeto Comisión
+        $sqlInsert = "INSERT INTO ".MAIN_DB_PREFIX."vendedores_comision (label, amount, percentage, date_calc)
+                      VALUES ('Comisión ".$from." - ".$to."', ".$total.", ".$percentage.", '".$db->idate(dol_now())."')";
+        $db->query($sqlInsert);
+        print '<p><strong>'.$langs->trans("Registro guardado en historial").'</strong></p>';
+    } else {
+        print '<p class="error">'.$langs->trans("Error en la consulta").'</p>';
+    }
+}
+
+llxFooter();
+$db->close();
+?>
+print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';print '<form method="POST">';
+print '<table class="border" width="50%">';
+print '<tr><td>'.$langs->trans("FechaDesde").'</td><td><input type="date" name="from" required></td></tr>';
+print '<tr><td>'.$langs->trans("FechaHasta").'</td><td><input type="date" name="to" required></td></tr>';
+print '<tr><td>'.$langs->trans("Porcentaje").'</td><td><input type="number" name="percentage" value="2" step="0.01" required></td></tr>';
+print '</table>';
+print '<br><input type="submit" class="button" value="'.$langs->trans("Calcular").'">';
+print '</form>';

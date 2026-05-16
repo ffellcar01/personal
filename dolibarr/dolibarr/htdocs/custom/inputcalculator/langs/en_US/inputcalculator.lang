@@ -1,0 +1,51 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleInputCalculatorName'
+ModuleInputCalculatorName = Input Calculator
+# Module description 'ModuleInputCalculatorDesc'
+ModuleInputCalculatorDesc = You can attach a calculator to input fields. 
+
+#
+# Admin page
+#
+InputCalculatorSetup = Input Calculator setup
+Settings = Settings
+InputCalculatorSetupPage = Input Calculator setup page
+NewSection=New section
+INPUTCALCULATOR_MYPARAM1 = Input Calculator fields
+INPUTCALCULATOR_MYPARAM1Tooltip = Go to this page to select fields to which you would like to attach a calculator
+# INPUTCALCULATOR_MYPARAM2=My param 2
+# INPUTCALCULATOR_MYPARAM2Tooltip=My param 2 tooltip
+
+
+#
+# About page
+#
+About = About
+InputCalculatorAbout = About Input Calculator
+InputCalculatorAboutPage = Input Calculator about page
+
+#
+# Sample page
+#
+InputCalculatorArea = Home Input Calculator
+MyPageName = My page name
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description
+
+#
+# SetUp Page
+#
+InputCalculatorSetup = Input Calculator Setup page
+SetupText1 = To setup the Input Calculator fields list, click here : 
+SetupText2 = Input Calculator fields list
+
+Fieldname = Nom du champ
