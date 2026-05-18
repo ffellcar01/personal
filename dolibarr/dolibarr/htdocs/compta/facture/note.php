@@ -92,7 +92,7 @@ if (empty($reshook)) {
 
 $form = new Form($db);
 
-if (empty($object->id)) {
+if (!empty($object->id)) {
 	$title = $object->ref." - ".$langs->trans('Notes');
 } else {
 	$title = $langs->trans('Notes');
@@ -110,9 +110,6 @@ if (empty($object->id)) {
 
 
 if ($id > 0 || !empty($ref)) {
-	$object = new Facture($db);
-	$object->fetch($id, $ref);
-
 	$object->fetch_thirdparty();
 
 	$head = facture_prepare_head($object);
